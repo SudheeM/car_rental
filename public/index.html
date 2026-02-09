@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Premium Car Rentals</h1>
+    <p>Choose your ride and book instantly.</p>
+  </header>
+
+  <main>
+    <div id="car-list" class="car-grid">
+      <!-- Cars will be injected here by app.js -->
+      <p>Loading inventory...</p>
+    </div>
+  </main>
+
+  <!-- Booking Modal -->
+  <dialog id="booking-modal">
+    <form id="booking-form">
+      <h2>Book <span id="modal-car-name"></span></h2>
+      <input type="hidden" id="car-id" name="carId">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="customerName" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="customerEmail" required>
+
+      <label for="dates">Dates</label>
+      <div class="date-group">
+        <input type="date" name="startDate" required>
+        <span>to</span>
+        <input type="date" name="endDate" required>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="cancel-btn">Cancel</button>
+        <button type="submit">Confirm Booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
