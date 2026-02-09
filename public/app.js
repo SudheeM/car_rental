@@ -2,6 +2,7 @@ const carList = document.getElementById('car-list');
 const modal = document.getElementById('booking-modal');
 const form = document.getElementById('booking-form');
 const cancelBtn = document.getElementById('cancel-btn');
+const addCarForm = document.getElementById('add-car-form');
 
 // 1. Fetch Cars from Backend
 async function loadCars() {
@@ -17,7 +18,7 @@ async function loadCars() {
             <div class="car-card">
                 <h3>${car.make} ${car.model}</h3>
                 <p class="price">$${car.price}/day</p>
-                <button onclick="openBooking(${car.id}, '${car.make} ${car.model}')">
+                <button onclick="openBooking('${car._id || car.id}', '${car.make} ${car.model}')">
                     Book Now
                 </button>
             </div>
@@ -64,6 +65,33 @@ form.addEventListener('submit', async (e) => {
     alert('An error occurred.');
   }
 });
+
+// 4. Handle Add Car Submission
+if (addCarForm) {
+  addCarForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(addCarForm);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch('/.netlify/functions/add-car', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        alert('Car added successfully!');
+        document.getElementById('add-car-modal').close();
+        addCarForm.reset();
+        loadCars(); // Refresh the list
+      } else {
+        alert('Failed to add car.');
+      }
+    } catch (error) {
+      console.error('Error adding car:', error);
+    }
+  });
+}
 
 // Initialize
 loadCars();

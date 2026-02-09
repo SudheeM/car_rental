@@ -1,17 +1,19 @@
-exports.handler = async (event, context) => {
-  // Mock Database Inventory
-  const cars = [
-    { id: 1, make: "Toyota", model: "Camry", price: 50 },
-    { id: 2, make: "Tesla", model: "Model 3", price: 120 },
-    { id: 3, make: "Ford", model: "Mustang", price: 95 },
-    { id: 4, make: "Honda", model: "CR-V", price: 60 }
-  ];
+const connectToDatabase = require('./db');
 
-  return {
-    statusCode: 200,
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(cars)
-  };
+exports.handler = async (event, context) => {
+  // Important: Allow function to return result before closing DB connection
+  context.callbackWaitsForEmptyEventLoop = false;
+
+  try {
+    const db = await connectToDatabase();
+    const cars = await db.collection('cars').find({}).toArray();
+
+    return {
+      statusCode: 200,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cars)
+    };
+  } catch (error) {
+    return { statusCode: 500, body: JSON.stringify({ message: error.message }) };
+  }
 };

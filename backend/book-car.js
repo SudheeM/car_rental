@@ -1,26 +1,33 @@
+const connectToDatabase = require('./db');
+
 exports.handler = async (event, context) => {
+  context.callbackWaitsForEmptyEventLoop = false;
+
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
   }
 
   try {
     const data = JSON.parse(event.body);
+    const db = await connectToDatabase();
 
-    // Here you would typically save to a database (e.g., MongoDB, FaunaDB, Supabase)
-    console.log("Received booking:", data);
+    const bookingRecord = {
+      ...data,
+      createdAt: new Date()
+    };
+
+    const result = await db.collection('bookings').insertOne(bookingRecord);
 
     return {
       statusCode: 200,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         message: "Booking successful!",
-        bookingId: Date.now()
+        bookingId: result.insertedId
       })
     };
   } catch (error) {
-    return {
-      statusCode: 400,
-      body: JSON.stringify({ message: "Invalid Request" })
-    };
+    console.error(error);
+    return { statusCode: 500, body: JSON.stringify({ message: "Internal Server Error" }) };
   }
 };

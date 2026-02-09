@@ -2,6 +2,11 @@
   "name": "car-rental",
   "version": "1.0.0",
   "scripts": {
-    "start": "netlify dev"
+    "start": "netlify dev",
+    "seed": "node backend/seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongodb": "^6.5.0"
   }
 }
